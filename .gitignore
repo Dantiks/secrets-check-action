@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+gitleaks
+gitleaks.sarif
+gitleaks-report.*
+.DS_Store

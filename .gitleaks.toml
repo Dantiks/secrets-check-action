@@ -1,0 +1,21 @@
+# gitleaks config: built-in rules + an explicit Telegram bot token rule.
+title = "secrets-check-action"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "telegram-bot-token-strict"
+description = "Telegram Bot API token (<bot id>:<35-char secret>)"
+# bot id: 8-10 digits; secret: 35 chars of [A-Za-z0-9_-]. Group 1 is the token.
+regex = '''\b([0-9]{8,10}:[A-Za-z0-9_-]{35})(?:[^A-Za-z0-9_-]|$)'''
+secretGroup = 1
+tags = ["telegram", "token"]
+
+# samples/ holds a deliberately FAKE token used to test the rule above.
+# It is allowlisted by path so this repo's own scan stays green.
+# The self-test pipes the file through `gitleaks stdin`, where no path
+# allowlist applies, so the rule is still exercised.
+[allowlist]
+description = "Fake test fixtures"
+paths = ['''(^|/)samples/''']

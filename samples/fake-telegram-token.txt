@@ -1,0 +1,2 @@
+# FAKE token for testing the gitleaks rule. Not a real bot. Do not "fix" it.
+TELEGRAM_BOT_TOKEN=123456789:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

@@ -1,0 +1,7 @@
+# pip install pre-commit && pre-commit install
+# Scans staged changes with gitleaks before every commit (uses .gitleaks.toml).
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.0
+    hooks:
+      - id: gitleaks
