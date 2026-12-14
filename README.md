@@ -3,7 +3,7 @@
 Drop-in secret scanning for any repo: a GitHub Actions workflow, a pre-commit hook and a [gitleaks](https://github.com/gitleaks/gitleaks) config with an explicit rule for **Telegram bot tokens**.
 
 ```
-.github/workflows/secrets-scan.yml   CI scan of full git history (push, PR, manual, reusable)
+examples/secrets-scan.yml (copy to .github/workflows/)   CI scan of full git history (push, PR, manual, reusable)
 .gitleaks.toml                        default gitleaks rules + Telegram bot token rule
 .pre-commit-config.yaml               block secrets before they are committed
 samples/                              FAKE token + script proving the rule works
@@ -20,7 +20,7 @@ samples/                              FAKE token + script proving the rule works
 on: [push, pull_request]
 jobs:
   secrets:
-    uses: Dantiks/secrets-check-action/.github/workflows/secrets-scan.yml@main
+    uses: Dantiks/secrets-check-action/examples/secrets-scan.yml (copy to .github/workflows/)@main
     with:
       config-path: .gitleaks.toml   # optional; built-in rules are used if the file is missing
 ```
